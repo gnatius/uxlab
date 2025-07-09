@@ -1,0 +1,23 @@
+research_task:
+  description: >
+    Realiza una investigación estratégica para desarrollar un plan de negocios sólido.
+    Analiza el mercado, los competidores, las tendencias actuales (año {current_year})
+    y las oportunidades relacionadas con el tema: {topic}.
+    Incluye fuentes confiables y asegúrate de obtener información útil, actualizada y aplicable.
+  expected_output: >
+    Una lista de 10 hallazgos clave que incluyan: análisis de mercado,
+    perfil del consumidor, competidores relevantes, oportunidades tecnológicas,
+    insights de comportamiento y cualquier dato estratégico útil para el negocio.
+  agent: researcher
+
+reporting_task:
+  description: >
+    Con base en la investigación realizada, elabora un plan de negocios completo.
+    Organiza el contenido en secciones estándar como: Resumen ejecutivo, Análisis de mercado,
+    Propuesta de valor, Modelo de ingresos, Estrategia de marketing y ventas, Roadmap operativo,
+    y Proyecciones financieras.
+    Cada sección debe estar bien desarrollada, con información clara, estructurada y convincente.
+  expected_output: >
+    Un plan de negocios integral en formato Markdown (sin usar '```'), con secciones coherentes
+    y listas para ser presentadas ante potenciales inversionistas o socios estratégicos.
+  agent: reporting_analyst
