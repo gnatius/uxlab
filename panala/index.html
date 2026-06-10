@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Predio Pañalá · 900 ha en arrendamiento · Mórrope–Olmos, Lambayeque</title>
+<meta name="description" content="Predio rural Pañalá: 900 ha en arrendamiento con frente de 1,788 m a la Panamericana Norte, pozo de 60 L/s con licencia de uso de agua y partida registral sin cargas. Mórrope–Olmos, Lambayeque, Perú.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,500..900&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#15251C;          /* verde algarrobo profundo */
+  --paper:#EFEFE3;        /* papel topográfico */
+  --panel:#F7F6EC;
+  --line:#C9C8B4;
+  --green:#3E6B4F;        /* monte */
+  --gold:#A8861D;         /* duna seca */
+  --red:#B23A28;          /* marcador de pozo */
+  --muted:#5C6657;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Instrument Sans',system-ui,sans-serif;
+  font-size:15.5px;
+  line-height:1.55;
+}
+.mono{font-family:'IBM Plex Mono',monospace}
+.wrap{max-width:1000px;margin:0 auto;padding:0 28px}
+
+/* ---------- Navegación ---------- */
+nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(21,37,28,.97);backdrop-filter:blur(6px);
+  border-bottom:1px solid rgba(237,235,217,.15);
+}
+nav .wrap{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav .brand{
+  font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 125;
+  font-weight:850;font-size:14px;letter-spacing:.04em;text-transform:uppercase;
+  color:#EDEBD9;margin-right:auto;padding:14px 0;white-space:nowrap;
+}
+nav .brand em{font-style:normal;color:var(--gold)}
+nav a.lnk{
+  color:#ADB8A2;text-decoration:none;font-size:12.5px;letter-spacing:.08em;
+  text-transform:uppercase;padding:14px 12px;white-space:nowrap;
+  border-bottom:2px solid transparent;transition:color .2s,border-color .2s;
+}
+nav a.lnk:hover{color:#EDEBD9}
+nav a.lnk.active{color:var(--gold);border-bottom-color:var(--gold)}
+
+/* ---------- Cabecera ---------- */
+header{
+  background:var(--ink);
+  color:#EDEBD9;
+  padding:52px 0 40px;
+  position:relative;
+  overflow:hidden;
+}
+header::after{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(237,235,217,.06) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(237,235,217,.06) 1px,transparent 1px);
+  background-size:56px 56px;pointer-events:none;
+}
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:14px;
+}
+h1{
+  font-family:'Archivo',sans-serif;
+  font-variation-settings:'wdth' 125;
+  font-weight:850;
+  font-size:clamp(44px,8vw,84px);
+  line-height:.95;letter-spacing:-.01em;
+  text-transform:uppercase;
+}
+h1 small{display:block;font-size:.32em;font-weight:600;letter-spacing:.08em;color:#B9C4AE;margin-top:12px;text-transform:none;max-width:760px}
+.hero-cta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap;position:relative;z-index:2}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;text-decoration:none;
+  padding:11px 18px;border:1px solid var(--gold);color:var(--gold);
+  background:transparent;cursor:pointer;transition:background .2s,color .2s,transform .15s;
+}
+.btn:hover{background:var(--gold);color:var(--ink);transform:translateY(-1px)}
+.btn.solid{background:var(--gold);color:var(--ink)}
+.btn.solid:hover{background:#C9A53A}
+.kpis{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  border-top:1px solid rgba(237,235,217,.25);
+  margin-top:34px;position:relative;
+}
+.kpi{padding:16px 14px 4px 0;border-right:1px solid rgba(237,235,217,.15)}
+.kpi:last-child{border-right:none}
+.kpi b{font-family:'Archivo',sans-serif;font-weight:800;font-size:22px;display:block;letter-spacing:.01em}
+.kpi span{font-size:11.5px;color:#ADB8A2;letter-spacing:.06em;text-transform:uppercase}
+
+/* ---------- Secciones ---------- */
+section{padding:46px 0 10px}
+h2{
+  font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 125;
+  font-weight:800;font-size:21px;text-transform:uppercase;letter-spacing:.03em;
+  display:flex;align-items:center;gap:14px;margin-bottom:20px;
+}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+h2 .tag{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;color:var(--gold);letter-spacing:.18em}
+
+/* Animación de aparición */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .btn:hover{transform:none}
+}
+
+/* ---------- Plano interactivo ---------- */
+.plano-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:26px;align-items:start}
+.plano-card{
+  background:var(--panel);border:1px solid var(--line);
+  padding:18px 18px 10px;position:relative;
+}
+.plano-card figcaption{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;
+  border-top:1px solid var(--line);margin-top:10px;padding-top:10px;
+}
+.hint{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:.08em;margin-bottom:8px;text-transform:uppercase}
+svg{width:100%;height:auto;display:block}
+.poly{fill:rgba(62,107,79,.16);stroke:none}
+.edge{stroke:var(--green);stroke-width:3;cursor:pointer;transition:stroke .15s,stroke-width .15s}
+.edge:hover,.edge.hot{stroke:var(--gold);stroke-width:6}
+.vert{fill:var(--ink);cursor:pointer;transition:r .15s}
+.vert:hover{fill:var(--gold)}
+.vlabel{font:600 17px 'IBM Plex Mono',monospace;fill:var(--ink);pointer-events:none}
+.elabel{font:500 15px 'IBM Plex Mono',monospace;fill:var(--muted);pointer-events:none}
+.road{stroke:var(--gold);stroke-width:4;stroke-dasharray:14 9;fill:none}
+.rlabel{font:600 15.5px 'IBM Plex Mono',monospace;fill:var(--gold);letter-spacing:.12em}
+.pozo{cursor:pointer}
+.pozo-dot{fill:var(--red)}
+.pozo-ring{fill:none;stroke:var(--red);stroke-width:1.6}
+.pozo-pulse{fill:none;stroke:var(--red);stroke-width:1.2;opacity:.7;transform-origin:422.9px 121.6px;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.4);opacity:.8}100%{transform:scale(2.2);opacity:0}}
+@media (prefers-reduced-motion: reduce){.pozo-pulse{animation:none;opacity:0}}
+.plabel{font:600 15px 'IBM Plex Mono',monospace;fill:var(--red);pointer-events:none}
+.grid line{stroke:rgba(21,37,28,.07);stroke-width:1}
+
+#tip{
+  position:fixed;z-index:90;pointer-events:none;display:none;
+  background:var(--ink);color:#EDEBD9;border:1px solid var(--gold);
+  font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.5;
+  padding:9px 12px;max-width:280px;box-shadow:0 6px 18px rgba(21,37,28,.35);
+}
+#tip b{color:var(--gold);display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
+
+table{width:100%;border-collapse:collapse;font-size:14px}
+caption{caption-side:top;text-align:left;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding-bottom:8px}
+th{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500;text-align:left;padding:7px 10px;border-bottom:1.5px solid var(--ink)}
+td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.num{font-family:'IBM Plex Mono',monospace;white-space:nowrap;text-align:right}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(168,134,29,.08)}
+tr.flag td{color:#7A2E20}
+tr.flag td.num{font-weight:600}
+.bar{height:5px;background:rgba(21,37,28,.08);margin-top:5px;position:relative;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);width:0;transition:width 1s ease}
+tr.flag .bar i{background:var(--red)}
+.bar::after{content:"";position:absolute;left:25%;top:-2px;bottom:-2px;width:1.5px;background:var(--ink);opacity:.45}
+.legend{font-size:12.5px;color:var(--muted);margin-top:10px}
+
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.card{background:var(--panel);border:1px solid var(--line);padding:20px 22px;transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:var(--gold);box-shadow:0 4px 16px rgba(21,37,28,.08)}
+.card h3{font-family:'Archivo',sans-serif;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+.card p{margin-bottom:10px}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;font-size:14.5px}
+dt{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+dd{margin:0}
+.ok{color:var(--green);font-weight:600}
+.caudal-box{display:flex;align-items:baseline;gap:12px;border:1px solid var(--line);background:#fff;padding:10px 14px;margin-bottom:12px;flex-wrap:wrap}
+.caudal-box .big{font-family:'Archivo',sans-serif;font-weight:850;font-size:30px}
+.caudal-box .sub{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.lic{display:inline-flex;align-items:center;gap:7px;background:rgba(62,107,79,.12);border:1px solid var(--green);color:var(--green);font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;margin-bottom:12px}
+.lic::before{content:"✓";font-size:13px}
+
+.note{
+  border-left:3px solid var(--gold);background:var(--panel);
+  padding:14px 18px;font-size:14px;color:var(--muted);margin-top:18px;
+}
+
+/* ---------- Contacto / pie ---------- */
+footer{
+  background:var(--ink);color:#CDD6C2;margin-top:54px;padding:38px 0 44px;font-size:14px;
+}
+footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+footer b{color:#EDEBD9;font-family:'Archivo',sans-serif;text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:8px}
+footer .mono{font-size:12.5px}
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:#EDEBD9;border:1px solid var(--gold);
+  font-family:'IBM Plex Mono',monospace;font-size:12.5px;padding:10px 18px;
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:99;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:760px){
+  .plano-grid,.cols2,footer .wrap{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+}
+@media print{
+  body{font-size:12px}
+  nav,.hero-cta,#tip,.toast{display:none}
+  header{padding:26px 0}
+  section{padding:22px 0 4px;break-inside:avoid}
+  footer{margin-top:24px}
+  .plano-card,.card{break-inside:avoid}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="brand">PAÑALÁ <em>· 900 ha</em></span>
+    <a class="lnk" href="#plano">Plano</a>
+    <a class="lnk" href="#registral">Registral</a>
+    <a class="lnk" href="#ubicacion">Ubicación</a>
+    <a class="lnk" href="#agua">Agua</a>
+    <a class="lnk" href="#usos">Usos</a>
+    <a class="lnk" href="#contacto">Contacto</a>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap" style="position:relative;z-index:1">
+    <div class="eyebrow">Expediente de arrendamiento · Perfil técnico</div>
+    <h1>Predio Pañalá
+      <small>Predio rural de 900 ha con frente a la Carretera Panamericana Norte · Mórrope–Olmos, Lambayeque, Perú · Disponible únicamente en arrendamiento</small>
+    </h1>
+    <div class="hero-cta">
+      <a class="btn solid" href="#contacto">Solicitar información</a>
+      <a class="btn" href="https://www.google.com/maps?q=-6.4439,-80.1114" target="_blank" rel="noopener">Ver en Google Maps ↗</a>
+      <button class="btn" id="btnPrint" type="button">Imprimir / PDF</button>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b><span class="count" data-to="900">0</span>.00 ha</b><span>Superficie inscrita</span></div>
+      <div class="kpi"><b><span class="count" data-to="60">0</span> L/s</b><span>Caudal pozo · con licencia</span></div>
+      <div class="kpi"><b><span class="count" data-to="1788">0</span> m</b><span>Frente a Panamericana N.</span></div>
+      <div class="kpi"><b class="mono" style="font-size:17px">P.E. 11316109</b><span>SUNARP · Z.R. II Chiclayo</span></div>
+      <div class="kpi"><b>Sin cargas</b><span>Gravámenes registrados</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ================= PLANO ================= -->
+<section id="plano" class="reveal">
+  <h2>Plano perimétrico <span class="tag">7 vértices · WGS84</span></h2>
+  <div class="plano-grid">
+    <figure class="plano-card">
+      <div class="hint">Pase el cursor por los lados, vértices y el pozo para ver detalle</div>
+      <svg viewBox="0 0 1140 540" role="img" aria-label="Plano perimétrico interactivo del predio Pañalá con siete vértices, pozo existente y Carretera Panamericana Norte">
+        <g class="grid">
+          <line x1="70" y1="0" x2="70" y2="540"/><line x1="270" y1="0" x2="270" y2="540"/>
+          <line x1="470" y1="0" x2="470" y2="540"/><line x1="670" y1="0" x2="670" y2="540"/>
+          <line x1="870" y1="0" x2="870" y2="540"/><line x1="1070" y1="0" x2="1070" y2="540"/>
+          <line x1="0" y1="100" x2="1140" y2="100"/><line x1="0" y1="210" x2="1140" y2="210"/>
+          <line x1="0" y1="320" x2="1140" y2="320"/><line x1="0" y1="430" x2="1140" y2="430"/>
+        </g>
+
+        <!-- Carretera Panamericana -->
+        <line class="road" x1="38" y1="326" x2="232" y2="470"/>
+        <text class="rlabel" x="64" y="442" transform="rotate(36.4 64 442)">CARR. PANAMERICANA NORTE</text>
+
+        <!-- Polígono (relleno) -->
+        <polygon class="poly" points="259.4,99.3 226.3,70 70,304.5 251.3,438.4 397.3,208.9 1070,207.5 1069.8,97.8"/>
+
+        <!-- Lados interactivos -->
+        <g id="edges">
+          <line class="edge" x1="1069.8" y1="97.8" x2="259.4" y2="99.3"  data-t="Lindero Norte" data-d="6,433.60 m · Asoc. agricultores Virgen del Carmen de Olmos y Asoc. Cerro Falla de Olmos"/>
+          <line class="edge" x1="259.4" y1="99.3" x2="226.3" y2="70"     data-t="Lindero Norte (tramo 2)" data-d="349.95 m · Asoc. agricultores Virgen del Carmen / Cerro Falla de Olmos"/>
+          <line class="edge" x1="226.3" y1="70" x2="70" y2="304.5"       data-t="Lindero Oeste" data-d="2,238.11 m · Asoc. agrícola ganadera Líderes del Desarrollo Olmano"/>
+          <line class="edge" x1="70" y1="304.5" x2="251.3" y2="438.4"    data-t="Lindero Sur — acceso" data-d="1,788.16 m · Carretera Panamericana Norte (frente directo del predio)"/>
+          <line class="edge" x1="251.3" y1="438.4" x2="397.3" y2="208.9" data-t="Lindero Este (tramo 1)" data-d="2,160.47 m · Área independizada 2 (M. N. Jiménez Terry)"/>
+          <line class="edge" x1="397.3" y1="208.9" x2="1070" y2="207.5"  data-t="Lindero Este (tramo 2)" data-d="5,340.77 m · Área independizada 2 (M. N. Jiménez Terry)"/>
+          <line class="edge" x1="1070" y1="207.5" x2="1069.8" y2="97.8"  data-t="Lindero Este (tramo 3)" data-d="872.66 m · Área independizada 2 (M. N. Jiménez Terry)"/>
+        </g>
+
+        <!-- Longitudes -->
+        <text class="elabel" x="664" y="88" text-anchor="middle">6,433.60 m</text>
+        <text class="elabel" x="733" y="232" text-anchor="middle">5,340.77 m</text>
+        <text class="elabel" x="1082" y="156">872.66 m</text>
+        <text class="elabel" x="124" y="176" transform="rotate(-56 124 176)">2,238.11 m</text>
+        <text class="elabel" x="170" y="395" transform="rotate(36.4 170 395)">1,788.16 m</text>
+        <text class="elabel" x="345" y="318" transform="rotate(-57.5 345 318)">2,160.47 m</text>
+        <text class="elabel" x="196" y="64">349.95 m</text>
+
+        <!-- Vértices -->
+        <g id="verts">
+          <circle class="vert" cx="259.4" cy="99.3" r="6"  data-t="Vértice V7" data-d="−6.43399, −80.12845 (WGS84)"/>
+          <circle class="vert" cx="226.3" cy="70" r="6"    data-t="Vértice V6" data-d="−6.43188, −80.13082 (WGS84)"/>
+          <circle class="vert" cx="70" cy="304.5" r="6"    data-t="Vértice V5" data-d="−6.44872, −80.14204 (WGS84)"/>
+          <circle class="vert" cx="251.3" cy="438.4" r="6" data-t="Vértice V4" data-d="−6.45834, −80.12903 (WGS84)"/>
+          <circle class="vert" cx="397.3" cy="208.9" r="6" data-t="Vértice V3" data-d="−6.44186, −80.11855 (WGS84)"/>
+          <circle class="vert" cx="1070" cy="207.5" r="6"  data-t="Vértice V2" data-d="−6.44175, −80.07026 (WGS84)"/>
+          <circle class="vert" cx="1069.8" cy="97.8" r="6" data-t="Vértice V1" data-d="−6.43388, −80.07027 (WGS84)"/>
+        </g>
+        <text class="vlabel" x="268" y="124">V7</text><text class="vlabel" x="238" y="46">V6</text>
+        <text class="vlabel" x="32" y="300">V5</text><text class="vlabel" x="262" y="462">V4</text>
+        <text class="vlabel" x="406" y="234">V3</text><text class="vlabel" x="1042" y="234">V2</text>
+        <text class="vlabel" x="1042" y="84">V1</text>
+
+        <!-- Pozo -->
+        <g class="pozo" data-t="Pozo existente · 60 L/s" data-d="E 597,926 · N 9,288,932 (PSAD56) · Con licencia de uso de agua (ANA) · ≈216 m³/h">
+          <circle class="pozo-pulse" cx="422.9" cy="121.6" r="11"/>
+          <circle class="pozo-ring" cx="422.9" cy="121.6" r="11"/>
+          <circle class="pozo-dot" cx="422.9" cy="121.6" r="4.5"/>
+        </g>
+        <text class="plabel" x="442" y="118">POZO EXISTENTE · 60 L/s</text>
+        <text class="elabel" x="442" y="138">Con licencia de uso de agua · E 597,926 · N 9,288,932 (PSAD56)</text>
+
+        <!-- Norte -->
+        <g transform="translate(1098,470)">
+          <line x1="0" y1="22" x2="0" y2="-18" stroke="#15251C" stroke-width="2"/>
+          <polygon points="0,-26 -7,-10 7,-10" fill="#15251C"/>
+          <text class="vlabel" x="-6" y="44">N</text>
+        </g>
+      </svg>
+      <figcaption>
+        <span>Fuente: KMZ del predio (Google Earth) y plano de independización SUNARP</span>
+        <button class="btn" id="btnCoord" type="button" style="border-color:var(--green);color:var(--green);padding:6px 12px;font-size:11px">Copiar coordenada central</button>
+      </figcaption>
+    </figure>
+
+    <div>
+      <table>
+        <caption>Linderos según partida registral</caption>
+        <thead><tr><th>Lado</th><th>Colindancia</th><th style="text-align:right">Tramos</th></tr></thead>
+        <tbody>
+        <tr><td><b>Norte</b></td><td>Asoc. de agricultores Virgen del Carmen de Olmos y Asoc. Cerro Falla de Olmos</td><td class="num">349.95 m<br>6,433.60 m</td></tr>
+        <tr><td><b>Sur</b></td><td>Carretera Panamericana Norte</td><td class="num">1,788.16 m</td></tr>
+        <tr><td><b>Este</b></td><td>Área independizada 2 (M. N. Jiménez Terry)</td><td class="num">872.66 m<br>5,340.77 m<br>2,160.47 m</td></tr>
+        <tr><td><b>Oeste</b></td><td>Asoc. agrícola ganadera Líderes del Desarrollo Olmano</td><td class="num">2,238.11 m</td></tr>
+        </tbody>
+      </table>
+      <p class="legend">El polígono georreferenciado (KMZ) cierra en <span class="mono">899.16 ha</span>, consistente con las 900.00 ha inscritas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IDENTIFICACIÓN ================= -->
+<section id="registral" class="reveal">
+  <h2>Identificación y situación registral <span class="tag">SUNARP · Z.R. II</span></h2>
+  <div class="cols2">
+    <div class="card">
+      <h3>Datos del inmueble</h3>
+      <dl>
+        <dt>Denominación</dt><dd>Predio rural "Pañalá"</dd>
+        <dt>Ubicación</dt><dd>Distrito de Mórrope–Olmos, provincia y departamento de Lambayeque · Valle Motupe–Olmos/Pañalá</dd>
+        <dt>Partida</dt><dd class="mono">N.° 11316109 — Oficina Registral Chiclayo</dd>
+        <dt>Antecedente</dt><dd class="mono">Independizado de la P.E. N.° 11214173</dd>
+        <dt>Área inscrita</dt><dd><b>900.00 ha</b></dd>
+        <dt>Propietario</dt><dd>Técnica Avícola S.A. <span class="mono">(P.E. 11416045, Reg. Personas Jurídicas de Lima)</span></dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>Estado jurídico (Certificado Literal 2025)</h3>
+      <dl>
+        <dt>Dominio</dt><dd>Adjudicación por división y partición — Escritura Pública N.° 438 (25/03/2019)</dd>
+        <dt>Gravámenes</dt><dd class="ok">Ninguno</dd>
+        <dt>Cargas</dt><dd class="ok">Ninguna</dd>
+        <dt>Títulos pendientes</dt><dd class="ok">Ninguno</dd>
+        <dt>Mandatos judiciales</dt><dd class="ok">Ninguno</dd>
+        <dt>Catastro</dt><dd class="mono">Certificado negativo N.° 55-2019-GR.LAMB/GRA · Informe técnico N.° 9110-2019-SUNARP/ZR N°II</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ================= UBICACIÓN ================= -->
+<section id="ubicacion" class="reveal">
+  <h2>Ubicación y acceso <span class="tag">Eje Panamericana Norte</span></h2>
+  <div class="card">
+    <p>El predio se ubica en el valle Motupe–Olmos/Pañalá, en la zona límite de los distritos de Mórrope y Olmos (Lambayeque), con <b>acceso directo por la Carretera Panamericana Norte</b>, que constituye su lindero sur a lo largo de 1,788 m. Esta condición permite el ingreso de maquinaria y transporte de carga pesada sin vías intermedias, dentro del corredor agroexportador del norte (eje Chiclayo–Olmos–Piura) y próximo al área de influencia del Proyecto Especial Olmos–Tinajones.</p>
+    <dl>
+      <dt>Coordenada central</dt><dd class="mono">−6.4439, −80.1114 (WGS84) · UTM 17S ~E 598,100 / N 9,287,900</dd>
+      <dt>Topografía</dt><dd>Terreno llano, típico de pampa eriaza del bosque seco lambayecano</dd>
+      <dt>Forma</dt><dd>Polígono de 7 vértices con cuerpo principal alargado de eje este–oeste</dd>
+    </dl>
+    <div class="hero-cta" style="margin-top:16px">
+      <a class="btn" style="border-color:var(--green);color:var(--green)" href="https://www.google.com/maps?q=-6.4439,-80.1114" target="_blank" rel="noopener">Predio en Google Maps ↗</a>
+      <a class="btn" style="border-color:var(--red);color:var(--red)" href="https://www.google.com/maps?q=-6.43559,-80.11671" target="_blank" rel="noopener">Pozo en Google Maps ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AGUA ================= -->
+<section id="agua" class="reveal">
+  <h2>Recurso hídrico <span class="tag">Pozo Pañalá · Ensayo mar-2026</span></h2>
+  <div class="cols2">
+    <div>
+      <table id="aguaTable">
+        <caption>Análisis físico-químico — Informe N.° 0144-2026 (Labonor / Microclin)</caption>
+        <thead><tr><th>Parámetro</th><th style="text-align:right">Resultado</th><th style="text-align:right">Referencia*</th></tr></thead>
+        <tbody>
+        <tr><td>pH (25 °C)<div class="bar"><i data-w="23"></i></div></td><td class="num">7.69</td><td class="num">6.5 – 8.5</td></tr>
+        <tr><td>Conductividad eléctrica<div class="bar"><i data-w="0"></i></div></td><td class="num">3.28 mS/cm</td><td class="num">—</td></tr>
+        <tr class="flag"><td>Sólidos totales disueltos<div class="bar"><i data-w="49"></i></div></td><td class="num">1,969 mg/L</td><td class="num">1,000</td></tr>
+        <tr class="flag"><td>Cloruros (Cl⁻)<div class="bar"><i data-w="100"></i></div></td><td class="num">1,049 mg/L</td><td class="num">250</td></tr>
+        <tr class="flag"><td>Sodio (Na⁺)<div class="bar"><i data-w="100"></i></div></td><td class="num">501 mg/L</td><td class="num">50</td></tr>
+        <tr class="flag"><td>Dureza total<div class="bar"><i data-w="45"></i></div></td><td class="num">544 mg CaCO₃/L</td><td class="num">300</td></tr>
+        <tr><td>Sulfatos (SO₄²⁻)<div class="bar"><i data-w="7.4"></i></div></td><td class="num">74 mg/L</td><td class="num">250</td></tr>
+        <tr><td>Nitratos (NO₃⁻)<div class="bar"><i data-w="0"></i></div></td><td class="num">0 mg/L</td><td class="num">50</td></tr>
+        <tr><td>Hierro (Fe)<div class="bar"><i data-w="7.9"></i></div></td><td class="num">0.157 mg/L</td><td class="num">0.5</td></tr>
+        <tr><td>Manganeso (Mn)<div class="bar"><i data-w="0.6"></i></div></td><td class="num">&lt; 0.0089 mg/L</td><td class="num">0.4</td></tr>
+        </tbody>
+      </table>
+      <p class="legend">* Nivel máximo referencial para producción avícola (Waggoner &amp; Good, 1984). En rojo: parámetros que superan dicha referencia. La barra indica el resultado relativo a 4× la referencia (marca = referencia). Muestreo 26/03/2026 · ensayo 27–28/03/2026.</p>
+    </div>
+    <div class="card">
+      <h3>Lectura técnica</h3>
+      <span class="lic">Con licencia de uso de agua — ANA</span>
+      <div class="caudal-box">
+        <span class="big">60 L/s</span>
+        <span class="sub">Caudal del pozo · ≈ 216 m³/h · ≈ 5,184 m³/día</span>
+      </div>
+      <p>El predio cuenta con un <b>pozo existente georreferenciado</b> (E 597,926 / N 9,288,932 — PSAD56), inscrito en el plano de independización, <b>con licencia de uso de agua subterránea vigente</b> y un <b>caudal de 60 litros por segundo</b> — volumen suficiente para sostener riego tecnificado a escala en una porción significativa del predio, con el principal trámite hídrico ya resuelto.</p>
+      <p>El agua es <b>salobre, de tipo clorurada-sódica</b> (CE 3.28 mS/cm; STD ~2 g/L), sin nitratos ni sólidos suspendidos y con metales dentro de norma. En su estado actual no es apta para consumo humano ni avícola directo; sí es manejable para <b>cultivos tolerantes a la salinidad</b> (p. ej. granado, espárrago, vid con manejo, tuna/cochinilla, forrajes halotolerantes) o para cualquier uso previo tratamiento por ósmosis inversa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= APTITUD ================= -->
+<section id="usos" class="reveal">
+  <h2>Aptitud y usos potenciales</h2>
+  <div class="cols2">
+    <div class="card">
+      <h3>Agroindustrial</h3>
+      <p>Pampa llana de gran extensión continua (900 ha en una sola unidad registral), con agua licenciada disponible, apta para desarrollos agrícolas con riego tecnificado y cultivos tolerantes a salinidad, dentro del corredor agroexportador Olmos.</p>
+    </div>
+    <div class="card">
+      <h3>Pecuario · logístico · energético</h3>
+      <p>El frente de 1.8 km a la Panamericana Norte y la ausencia de cargas registrales hacen el predio atractivo para infraestructura pecuaria con bioseguridad por aislamiento, plantas o centros logísticos, y proyectos de generación solar a escala.</p>
+    </div>
+  </div>
+  <div class="note">
+    <b style="color:var(--ink)">Modalidad: solo arrendamiento.</b> El predio no se encuentra en venta. Las demás condiciones comerciales (área mínima, plazo, merced conductiva, garantías y mejoras permitidas) se definen directamente con el propietario según el uso propuesto.
+  </div>
+</section>
+
+</main>
+
+<footer id="contacto">
+  <div class="wrap">
+    <div>
+      <b>Propietario</b>
+      Técnica Avícola S.A.<br>
+      Av. Gonzalo Ugaz N.° 29 — Pacasmayo, La Libertad, Perú<br>
+      <span class="mono">P.E. 11416045 · Registro de Personas Jurídicas de Lima</span>
+    </div>
+    <div>
+      <b>Documentación de respaldo</b>
+      Certificado Literal SUNARP — Publicidad N.° 2025-4452990 (09/07/2025)<br>
+      Plano perimétrico de independización · KMZ georreferenciado del predio<br>
+      Informes de ensayo de agua N.° 0696-2026 (Microclin) y N.° 0144-2026 (Labonor)<br>
+      Licencia de uso de agua subterránea — ANA
+    </div>
+  </div>
+</footer>
+
+<div id="tip" role="tooltip"></div>
+<div class="toast" id="toast">Coordenada copiada</div>
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- Aparición por scroll ---- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        if(e.target.id === 'agua'){ animateBars(); }
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  /* ---- Contadores KPI ---- */
+  function animCount(el){
+    var to = parseInt(el.dataset.to,10);
+    if(reduced){ el.textContent = to.toLocaleString('en-US'); return; }
+    var t0 = null, dur = 1300;
+    function step(t){
+      if(!t0) t0 = t;
+      var p = Math.min((t-t0)/dur,1);
+      p = 1-Math.pow(1-p,3);
+      el.textContent = Math.round(to*p).toLocaleString('en-US');
+      if(p<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  document.querySelectorAll('.count').forEach(animCount);
+
+  /* ---- Barras de la tabla de agua ---- */
+  function animateBars(){
+    document.querySelectorAll('#aguaTable .bar i').forEach(function(i){
+      i.style.width = Math.min(parseFloat(i.dataset.w),100) + '%';
+    });
+  }
+  if(reduced){ animateBars(); }
+
+  /* ---- Tooltip del plano ---- */
+  var tip = document.getElementById('tip');
+  function showTip(t,d,ev){
+    tip.innerHTML = '<b>'+t+'</b>'+d;
+    tip.style.display = 'block';
+    moveTip(ev);
+  }
+  function moveTip(ev){
+    var x = ev.clientX+14, y = ev.clientY+14;
+    var r = tip.getBoundingClientRect();
+    if(x+r.width > window.innerWidth-10) x = ev.clientX-r.width-14;
+    if(y+r.height > window.innerHeight-10) y = ev.clientY-r.height-14;
+    tip.style.left = x+'px'; tip.style.top = y+'px';
+  }
+  function hideTip(){ tip.style.display = 'none'; }
+  document.querySelectorAll('[data-t]').forEach(function(el){
+    el.addEventListener('mouseenter',function(ev){ showTip(el.dataset.t, el.dataset.d, ev); });
+    el.addEventListener('mousemove',moveTip);
+    el.addEventListener('mouseleave',hideTip);
+    el.addEventListener('click',function(ev){ showTip(el.dataset.t, el.dataset.d, ev); setTimeout(hideTip,3000); });
+  });
+
+  /* ---- Scroll-spy de navegación ---- */
+  var links = document.querySelectorAll('nav a.lnk');
+  var secs = Array.prototype.map.call(links,function(a){ return document.querySelector(a.getAttribute('href')); });
+  var spy = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#'+e.target.id); });
+      }
+    });
+  },{rootMargin:'-35% 0px -55% 0px'});
+  secs.forEach(function(s){ if(s) spy.observe(s); });
+
+  /* ---- Copiar coordenada + toast ---- */
+  var toast = document.getElementById('toast');
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(function(){ toast.classList.remove('show'); },2200);
+  }
+  document.getElementById('btnCoord').addEventListener('click',function(){
+    var coord = '-6.4439, -80.1114';
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(coord).then(function(){ showToast('Coordenada copiada: '+coord); });
+    } else {
+      showToast(coord);
+    }
+  });
+
+  /* ---- Imprimir ---- */
+  document.getElementById('btnPrint').addEventListener('click',function(){ window.print(); });
+})();
+</script>
+</body>
+</html>
